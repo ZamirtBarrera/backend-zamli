@@ -1,0 +1,156 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum TipoMedida {
+  UNIDAD
+  KG
+}
+
+enum TipoMovimientoStock {
+  VENTA
+  COMPRA
+  DEVOLUCION
+  AJUSTE
+}
+
+enum TipoMovimientoCredito {
+  CARGO_VENTA
+  ABONO
+  CARGO_INTERES
+}
+
+enum RoleName {
+  ADMIN
+  CAJERO
+  BODEGUERO
+}
+
+model User {
+  id         String     @id @default(uuid())
+  nombre     String
+  apellido   String
+  email      String     @unique
+  password   String
+  role       RoleName
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+  ventas     Venta[]
+  stockLogs  StockLog[]
+}
+
+model Category {
+  id        String    @id @default(uuid())
+  nombre    String    @unique
+  productos Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Provider {
+  id        String    @id @default(uuid())
+  nombre    String
+  contacto  String?
+  telefono  String?
+  email     String?
+  productos Product[]
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+}
+
+model Product {
+  id                String               @id @default(uuid())
+  nombre            String
+  codigoBarras      String               @unique
+  descripcion       String?
+  precio            Decimal              @db.Decimal(10, 2)
+  stockActual       Int                  @default(0)
+  stockMinimo       Int                  @default(0)
+  tipoMedida        TipoMedida
+  categoryId        String
+  providerId        String?
+  category          Category             @relation(fields: [categoryId], references: [id])
+  provider          Provider?            @relation(fields: [providerId], references: [id])
+  ventaItems        VentaItem[]
+  stockLogs         StockLog[]
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+}
+
+model StockLog {
+  id            String                @id @default(uuid())
+  productId     String
+  userId        String
+  cantidad      Int
+  tipoMovimiento TipoMovimientoStock
+  descripcion   String?
+  createdAt     DateTime              @default(now())
+  product       Product               @relation(fields: [productId], references: [id])
+  user          User                  @relation(fields: [userId], references: [id])
+}
+
+model Client {
+  id             String         @id @default(uuid())
+  nombre         String
+  apellido       String
+  email          String?        @unique
+  telefono       String?
+  creditAccount  CreditAccount?
+  ventas         Venta[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+}
+
+model CreditAccount {
+  id             String              @id @default(uuid())
+  clientId       String              @unique
+  limiteCredito  Decimal             @db.Decimal(10, 2)
+  saldoActual    Decimal             @db.Decimal(10, 2) @default(0)
+  cobraIntereses Boolean             @default(false)
+  client         Client              @relation(fields: [clientId], references: [id])
+  movimientos    CreditMovimiento[]
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+}
+
+model CreditMovimiento {
+  id                 String                @id @default(uuid())
+  accountId          String
+  ventaId            String?
+  tipoMovimiento     TipoMovimientoCredito
+  monto              Decimal               @db.Decimal(10, 2)
+  descripcion        String?
+  createdAt          DateTime              @default(now())
+  account            CreditAccount         @relation(fields: [accountId], references: [id])
+  venta              Venta?                @relation(fields: [ventaId], references: [id])
+}
+
+model Venta {
+  id          String             @id @default(uuid())
+  userId      String
+  clientId    String?
+  total       Decimal            @db.Decimal(10, 2)
+  paymentMethod String
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  cajero      User               @relation(fields: [userId], references: [id])
+  cliente     Client?            @relation(fields: [clientId], references: [id])
+  items       VentaItem[]
+  creditMovimientos CreditMovimiento[]
+}
+
+model VentaItem {
+  id                     String   @id @default(uuid())
+  ventaId                String
+  productId              String
+  cantidad               Int
+  precioUnitarioHistorico Decimal  @db.Decimal(10, 2)
+  venta                  Venta    @relation(fields: [ventaId], references: [id])
+  product                Product  @relation(fields: [productId], references: [id])
+}
+

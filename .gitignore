@@ -1,0 +1,22 @@
+# Dependencias
+/node_modules
+
+# Archivos de Build (Compilación)
+/dist
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Archivos de entorno (¡MUY IMPORTANTE!)
+.env
+.env.*
+
+# Archivos de IDE
+.vscode/
+.idea/
+
+# Archivos de Sistema Operativo
+.DS_Store
