@@ -30,88 +30,144 @@ export class ProductsController {
 
   @Post()
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  create(@Body() dto: CreateProductDto) {
-    return this.productsService.createProduct(dto);
+  async create(@Body() dto: CreateProductDto) {
+    const result = await this.productsService.createProduct(dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Get()
   @Roles(Role.ADMIN, Role.BODEGUERO, Role.CAJERO)
-  findAll(@Query() query: PaginationQueryDto) {
-    return this.productsService.findAllProducts(query);
+  async findAll(@Query() query: PaginationQueryDto) {
+    const result = await this.productsService.findAllProducts(query);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Get('low-stock')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  findLowStock() {
-    return this.productsService.findLowStockProducts();
+  async findLowStock() {
+    const result = await this.productsService.findLowStockProducts();
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Get(':id')
   @Roles(Role.ADMIN, Role.BODEGUERO, Role.CAJERO)
-  findOne(@Param('id') id: string) {
-    return this.productsService.findOneProduct(id);
+  async findOne(@Param('id') id: string) {
+    const result = await this.productsService.findOneProduct(id);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Patch(':id')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
-    return this.productsService.updateProduct(id, dto);
+  async update(@Param('id') id: string, @Body() dto: UpdateProductDto) {
+    const result = await this.productsService.updateProduct(id, dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Delete(':id')
   @Roles(Role.ADMIN)
-  remove(@Param('id') id: string) {
-    return this.productsService.removeProduct(id);
+  async remove(@Param('id') id: string) {
+    const result = await this.productsService.removeProduct(id);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   // Categories
   @Post('categories')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  createCategory(@Body() dto: CreateCategoryDto) {
-    return this.productsService.createCategory(dto);
+  async createCategory(@Body() dto: CreateCategoryDto) {
+    const result = await this.productsService.createCategory(dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Get('categories')
   @Roles(Role.ADMIN, Role.BODEGUERO, Role.CAJERO)
-  findCategories() {
-    return this.productsService.findAllCategories();
+  async findCategories() {
+    const result = await this.productsService.findAllCategories();
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Patch('categories/:id')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  updateCategory(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
-    return this.productsService.updateCategory(id, dto);
+  async updateCategory(@Param('id') id: string, @Body() dto: UpdateCategoryDto) {
+    const result = await this.productsService.updateCategory(id, dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Delete('categories/:id')
   @Roles(Role.ADMIN)
-  removeCategory(@Param('id') id: string) {
-    return this.productsService.removeCategory(id);
+  async removeCategory(@Param('id') id: string) {
+    const result = await this.productsService.removeCategory(id);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   // Providers
   @Post('providers')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  createProvider(@Body() dto: CreateProviderDto) {
-    return this.productsService.createProvider(dto);
+  async createProvider(@Body() dto: CreateProviderDto) {
+    const result = await this.productsService.createProvider(dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Get('providers')
   @Roles(Role.ADMIN, Role.BODEGUERO, Role.CAJERO)
-  findProviders() {
-    return this.productsService.findAllProviders();
+  async findProviders() {
+    const result = await this.productsService.findAllProviders();
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Patch('providers/:id')
   @Roles(Role.ADMIN, Role.BODEGUERO)
-  updateProvider(@Param('id') id: string, @Body() dto: UpdateProviderDto) {
-    return this.productsService.updateProvider(id, dto);
+  async updateProvider(@Param('id') id: string, @Body() dto: UpdateProviderDto) {
+    const result = await this.productsService.updateProvider(id, dto);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 
   @Delete('providers/:id')
   @Roles(Role.ADMIN)
-  removeProvider(@Param('id') id: string) {
-    return this.productsService.removeProvider(id);
+  async removeProvider(@Param('id') id: string) {
+    const result = await this.productsService.removeProvider(id);
+    return {
+      status: 'success',
+      data: result,
+    };
   }
 }
 
